@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure App</title>
+
+<style>
+    body{
+        margin:0;
+        padding:0;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg, #6a11cb, #2575fc);
+        font-family:'Poppins', sans-serif;
+        animation:bgAnim 8s infinite alternate;
+    }
+
+    @keyframes bgAnim {
+        0% { background:linear-gradient(135deg,#6a11cb,#2575fc); }
+        100% { background:linear-gradient(135deg,#ff512f,#dd2476); }
+    }
+
+    .container{
+        width:350px;
+        padding:25px;
+        border-radius:20px;
+        backdrop-filter:blur(15px);
+        background:rgba(255,255,255,0.15);
+        box-shadow:0 8px 25px rgba(0,0,0,0.3);
+        color:white;
+        text-align:center;
+    }
+
+    input{
+        width:100%;
+        padding:12px;
+        border:none;
+        outline:none;
+        margin-top:12px;
+        border-radius:12px;
+        background:rgba(255,255,255,0.2);
+        color:white;
+        font-size:16px;
+    }
+
+    button{
+        width:100%;
+        padding:12px;
+        border:none;
+        margin-top:12px;
+        background:#00eaff;
+        border-radius:12px;
+        color:black;
+        font-size:16px;
+        font-weight:600;
+        cursor:pointer;
+    }
+
+    .result-box{
+        margin-top:20px;
+        padding:15px;
+        background:rgba(0,0,0,0.3);
+        border-radius:15px;
+    }
+
+    .eye{
+        cursor:pointer;
+        margin-left:8px;
+        font-size:18px;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 🔐 LOGIN SCREEN -->
+<div class="container" id="loginBox">
+    <h2>🔐 Enter App Password</h2>
+    <input type="password" id="appPass" placeholder="Enter Password">
+    <button onclick="unlockApp()">Unlock</button>
+    <p id="msg" style="color:yellow; margin-top:10px;"></p>
+</div>
+
+<!-- 🔥 MAIN APP -->
+<div class="container" id="mainApp" style="display:none;">
+    <h2>🔗 Link → Number & Password Hack </h2>
+
+    <input type="text" id="linkInput" placeholder="এখানে লিংক দিন…">
+    <button onclick="generate()">Hack  Now</button>
+
+    <div id="output" style="display:none;" class="result-box">
+        <p>
+            <b>📌 Number:</b>
+            <span id="num" style="filter:blur(5px);"></span>
+            <span class="eye" onclick="toggleNum()">👁️</span>
+        </p>
+
+        <p>
+            <b>🔐 Password:</b>
+            <span id="pwd" style="filter:blur(5px);"></span>
+            <span class="eye" onclick="togglePwd()">👁️</span>
+        </p>
+    </div>
+</div>
+
+<script>
+// 🔥 APP AUTO LOGIN CHECK
+window.onload = function(){
+    if(localStorage.getItem("appUnlocked") === "true"){
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("mainApp").style.display = "block";
+    }
+}
+
+// 🔐 APP LOCK FUNCTION
+function unlockApp(){
+    let p = document.getElementById("appPass").value;
+
+    if(p === "3737"){
+        localStorage.setItem("appUnlocked", "true"); // Auto login saved
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("mainApp").style.display = "block";
+    } else {
+        document.getElementById("msg").innerHTML = "❌ Wrong Password!";
+    }
+}
+
+// 🔢 GENERATE NUMBER + PASSWORD
+function generate(){
+    let link = document.getElementById("linkInput").value;
+
+    if(link.trim()===""){
+        alert("দয়া করে একটি লিংক দিন!");
+        return;
+    }
+
+    // 01 দিয়ে ১১ ডিজিট নাম্বার
+    let number = "01" + Math.floor(100000000 + Math.random()*900000000);
+
+    // Random Password
+    let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$!";
+    let pass = "";
+    for(let i=0;i<10;i++){
+        pass += chars.charAt(Math.floor(Math.random()*chars.length));
+    }
+
+    document.getElementById("num").textContent = number;
+    document.getElementById("pwd").textContent = pass;
+    document.getElementById("output").style.display = "block";
+
+    document.getElementById("num").style.filter = "blur(5px)";
+    document.getElementById("pwd").style.filter = "blur(5px)";
+}
+
+// 👁️ SHOW/HIDE
+function toggleNum(){
+    let num = document.getElementById("num");
+    num.style.filter = (num.style.filter === "none") ? "blur(5px)" : "none";
+}
+
+function togglePwd(){
+    let pwd = document.getElementById("pwd");
+    pwd.style.filter = (pwd.style.filter === "none") ? "blur(5px)" : "none";
+}
+</script>
+
+</body>
+</html>
